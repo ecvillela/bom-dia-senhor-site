@@ -138,6 +138,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .legend strong{color:var(--ink);display:block}
 .fine{font-size:.84rem;color:var(--soft);margin:16px 0 0}
 
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ways li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;color:var(--muted)}
+.ways li strong{display:block;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:1.1rem;margin-bottom:4px}
 /* painel */
 .panel .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .dash{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -40px var(--shadow);font-size:.9rem}
@@ -320,30 +323,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
     <div class="wrap">
       <div>
         <p class="kicker">Para onde vai a mensalidade</p>
-        <h2 id="h-repasse">Metade do resultado volta para a igreja e para os missionários</h2>
-        <p class="lede">Depois dos 7 dias grátis, o membro assina por R$ 19,90 por mês. Descontados os custos de envio e de cobrança, o resultado é dividido assim:</p>
-        <ul>
-          <li><span class="dot c-igreja"></span><span><strong>25% para a igreja</strong>, por cada membro que entrou pelo link dela.</span></li>
-          <li><span class="dot c-miss"></span><span><strong>25% para o missionário</strong> que trouxe o membro. Se o membro entrou pelo link geral, esse valor vai para o fundo missionário da igreja.</span></li>
-          <li><span class="dot c-bds"></span><span><strong>50% para o Bom Dia, Senhor</strong> manter o serviço, preparar os cartões e as reflexões.</span></li>
-        </ul>
+        <h2 id="h-repasse">Parte de cada mensalidade volta para a igreja e para os missionários</h2>
+        <p class="lede">Depois dos 7 dias grátis, o membro assina por R$ 19,90 por mês. Todo mês, uma parte do que cada membro gera é repassada a quem o trouxe.</p>
       </div>
-      <div class="flow" aria-label="Exemplo da divisão de uma mensalidade">
-        <div class="price"><span>Mensalidade do membro</span><b>R$ 19,90<small>/mês</small></b></div>
-        <div class="row"><span>(−) Taxa da cobrança e envio pelo WhatsApp</span><b>custo real do mês</b></div>
-        <div class="row"><span>(=) Resultado do membro</span><b>dividido abaixo</b></div>
-        <div class="bar" role="img" aria-label="Divisão do resultado: 25% igreja, 25% missionário, 50% Bom Dia, Senhor">
-          <div class="c-igreja" style="width:25%">25%</div>
-          <div class="c-miss" style="width:25%">25%</div>
-          <div class="c-bds" style="width:50%">50%</div>
-        </div>
-        <div class="legend">
-          <div><span class="dot c-igreja"></span><span><strong>Igreja</strong>repasse mensal</span></div>
-          <div><span class="dot c-miss"></span><span><strong>Missionário</strong>ou fundo missionário</span></div>
-          <div><span class="dot c-bds"></span><span><strong>Bom Dia, Senhor</strong>manutenção do serviço</span></div>
-        </div>
-        <p class="fine">O repasse é feito por Pix todo mês, com extrato detalhado no painel da igreja.</p>
-      </div>
+      <ul class="ways">
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M9 5h6M4 22V12l8-4 8 4v10M10 22v-5h4v5"/></svg></span><span><strong>Membro que entrou pelo link da igreja</strong>O repasse vai para a igreja, inclusive a parte reservada às missões, que forma o fundo missionário.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span><strong>Membro que chegou por um missionário</strong>A igreja recebe a sua parte e o missionário recebe a dele, para sustentar a obra que faz.</span></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10V6l7-3 7 3v4M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/></svg></span><span><strong>Pagamento por Pix, todo mês</strong>Com extrato no painel. As condições de cada igreja são combinadas diretamente com o pastor.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -354,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
         <div class="kpis" aria-hidden="true">
           <div><span>Assinantes</span><b>128</b></div>
           <div><span>Em teste</span><b>34</b></div>
-          <div><span>Resultado</span><b>R$ 1.880</b></div>
+          <div><span>Arrecadado</span><b>R$ 2.547</b></div>
           <div><span>A receber</span><b>R$ 940</b></div>
         </div>
         <div class="tbl" aria-hidden="true">
@@ -423,8 +410,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
         <p class="lede">Ficou alguma dúvida? Escreva para parcerias@bomdiasenhor.com.br.</p>
       </div>
       <div>
-        <details open><summary>A igreja paga alguma coisa?</summary><p>Não. A igreja não paga nada: ela recebe. Os membros têm 7 dias grátis e depois assinam por R$ 19,90 por mês, e metade do resultado volta para a igreja e para os missionários.</p></details>
-        <details><summary>Como o repasse é calculado?</summary><p>Da mensalidade saem os custos reais de cobrança e de envio pelo WhatsApp. O que sobra é o resultado: 25% vai para a igreja, 25% para o missionário que trouxe o membro (ou para o fundo missionário da igreja) e 50% para o Bom Dia, Senhor.</p></details>
+        <details open><summary>A igreja paga alguma coisa?</summary><p>Não. A igreja não paga nada: ela recebe. Os membros têm 7 dias grátis e depois assinam por R$ 19,90 por mês, e parte desse valor volta para a igreja e para os missionários.</p></details>
+        <details><summary>Como o repasse é definido?</summary><p>As condições são combinadas com cada igreja. O repasse considera os membros que entraram pelo link da igreja e pelos links dos missionários, e aparece mês a mês no painel.</p></details>
         <details><summary>Como a igreja acompanha?</summary><p>Pelo painel da igreja, com login próprio. Ele mostra assinantes, membros em teste, arrecadação, custos, resultado e repasse de cada link, mês a mês.</p></details>
         <details><summary>Como os missionários participam?</summary><p>O pastor cadastra os missionários no painel e cada um ganha um link próprio. O missionário acompanha os seus resultados com o seu acesso.</p></details>
         <details><summary>A igreja tem acesso aos números dos membros?</summary><p>Não. O painel mostra apenas quantidades e valores. Os números são usados só para enviar os cartões.</p></details>
